@@ -1,0 +1,9 @@
+# Python 3.10. Manim cần thêm cairo, pango, pkg-config và ffmpeg cài ở hệ thống (xem README).
+manim==0.19.1
+numpy==2.2.6
+scipy==1.15.3
+pillow==12.3.0
+pydub==0.25.1
+requests==2.34.2
+# Chỉ cần khi đọc lời bằng giọng Gemini (scripts/doc_loi_gemini.py)
+google-genai==2.32.0

@@ -1,0 +1,57 @@
+KHTN video & simulator skills
+Copyright (c) 2026 Bùi Thị Phương Thảo
+
+Except where noted below, all content in this repository (Claude Code skills,
+conventions, scripts, guides, the simulator frame and the example simulator) is licensed
+under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+(CC BY-NC-SA 4.0).
+
+  Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The legal code at the URL above is the full and binding text of the license.
+
+Commercial use
+--------------
+Any commercial use requires prior written permission from the copyright holder. This
+includes, without limitation:
+
+  - selling any part of this repository, or including it in a paid product such as a
+    course, a document set, an exam bank, software or a service;
+  - using this repository, including its skills and scripts, to produce videos,
+    simulators or documents that are sold or published on monetized channels or
+    platforms.
+
+To request permission, open an issue in this repository on GitHub.
+
+Name and watermark in derivative works
+--------------------------------------
+The simulator frame and the watermark script print a copyright line on every simulator
+and video they produce (BAN_QUYEN, BAN_QUYEN_NGAN, TAC_GIA and
+TEN_TRANG in .claude/skills/simulator-khtn/references/mau/khung.html, CHU in
+scripts/them_watermark.py). Anyone who publishes a video, simulator or document made with
+this repository must:
+
+  - put their own name in that line, and must not show the author's name as the maker
+    of the work;
+  - give credit only in the attribution, in the form "Dựa trên bộ skill của
+    ThS. Bùi Thị Phương Thảo" with a link to this repository;
+  - not suggest that the author made, reviewed or endorses the work.
+
+Section 2(a)(6) and Section 3(a)(3) of CC BY-NC-SA 4.0 already forbid implying
+endorsement and let the licensor ask for attribution to be removed. This section states
+how that applies to this repository.
+
+Exceptions
+----------
+  - Fonts in fonts/ are distributed under the SIL Open Font License 1.1 by their
+    respective authors (Be Vietnam Pro, Noto Serif). Each font's
+    copyright notice and license text are in fonts/OFL-*.txt. The fonts are included
+    unmodified.
+  - Python dependencies listed in requirements.txt are not part of this
+    repository and remain under their own licenses.
+  - Textbook titles, lesson names and table or figure numbers are mentioned only as
+    references. This is a personal project that follows the KHTN 9 curriculum of the
+    "Kết nối tri thức với cuộc sống" textbook series. It is not affiliated with or
+    endorsed by Vietnam Education Publishing House or the Ministry of Education and
+    Training of Vietnam. The repository contains no textbook content.

@@ -1,0 +1,460 @@
+<meta charset="utf-8">
+<title>Quy trình làm simulator KHTN 9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Bố cục: một cột rộng tối đa 1120px; mỗi phần vừa một màn chiếu; mỗi bước một khối cùng khuôn (Gõ / Claude làm / Nhận về / Kiểm / Xong khi). Cùng bộ màu và font với trang quy trình video. */
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --fg:#131C2B; --muted:#55627A; --line:#D5DCE8;
+  --ray:#F2B705; --ray-ink:#8A5A00; --ray-soft:#FFF4CC;
+  --stop:#C2331F; --stop-soft:#FCE6E1;
+  --hand:#1D5FBF; --hand-soft:#E2EDFC;
+  --auto:#2F7A5B; --auto-soft:#DFF2E8;
+  --code-bg:#131C2B; --code-fg:#F3F6FB;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D131E; --surface:#161F2E; --fg:#EEF2F8; --muted:#9FADC4; --line:#2B384D;
+    --ray:#FFC83D; --ray-ink:#FFD566; --ray-soft:#3A2F0C;
+    --stop:#FF8A75; --stop-soft:#43201A;
+    --hand:#8DB8FF; --hand-soft:#1A2D4D;
+    --auto:#7FD3AC; --auto-soft:#173528;
+    --code-bg:#070B12; --code-fg:#EEF2F8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D131E; --surface:#161F2E; --fg:#EEF2F8; --muted:#9FADC4; --line:#2B384D;
+  --ray:#FFC83D; --ray-ink:#FFD566; --ray-soft:#3A2F0C;
+  --stop:#FF8A75; --stop-soft:#43201A;
+  --hand:#8DB8FF; --hand-soft:#1A2D4D;
+  --auto:#7FD3AC; --auto-soft:#173528;
+  --code-bg:#070B12; --code-fg:#EEF2F8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:clamp(16px,1.25vw,19px);line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:4.5rem}
+section{scroll-margin-top:1.5rem;display:flex;flex-direction:column;gap:1.4rem}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-0.02em}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;letter-spacing:-0.01em}
+h3{font-size:1.25em;font-weight:700}
+p{margin:0;max-width:68ch}
+.lede{font-size:1.2em;color:var(--muted)}
+.eyebrow{font-size:.78em;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ray-ink)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--ray-soft);color:var(--fg);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ray);outline-offset:2px}
+
+header.top{padding-block:3.5rem 0;display:flex;flex-direction:column;gap:1.2rem}
+.ray{height:6px;width:140px;background:var(--ray);border-radius:3px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.facts li{border-top:2px solid var(--fg);padding-top:.7rem;display:flex;flex-direction:column;gap:.15rem}
+.facts b{font-size:2.1em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{color:var(--muted);font-size:.92em}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem;margin:0;padding:0;list-style:none}
+.rules li{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.rules p{color:var(--muted);font-size:.95em}
+
+/* nhãn loại bước */
+.tag{display:inline-flex;align-items:center;gap:.4em;font-size:.74em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.28em .7em;border-radius:999px;white-space:nowrap;width:fit-content}
+.tag::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.tag.stop{background:var(--stop-soft);color:var(--stop)}
+.tag.hand{background:var(--hand-soft);color:var(--hand)}
+.tag.auto{background:var(--auto-soft);color:var(--auto)}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.92em;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:.5rem}
+
+/* sơ đồ tổng quan */
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.phase{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.phase>h3{font-size:.8em;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:2px solid var(--fg);padding-bottom:.5rem}
+.phase ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.phase a{display:grid;grid-template-columns:2.1em 1fr;gap:.6rem;align-items:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem}
+.phase a:hover{border-color:var(--fg)}
+.phase a.is-stop{border-color:var(--stop)}
+.phase .n{font-weight:800;font-size:1.15em;font-variant-numeric:tabular-nums;line-height:1.2}
+.phase .t{display:flex;flex-direction:column;gap:.3rem;min-width:0;font-weight:600;line-height:1.25}
+.phase .t small{font-weight:400;color:var(--muted);font-size:.85em}
+@media (max-width:760px){.map{grid-template-columns:1fr}}
+
+/* khối bước */
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(1.1rem,2.4vw,2rem);gap:1.2rem}
+.step.is-stop{border-color:var(--stop)}
+.step-head{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center}
+.step-head .num{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:.9;color:var(--ray-ink);font-variant-numeric:tabular-nums}
+.step-head .ttl{display:flex;flex-direction:column;gap:.25rem;flex:1 1 260px;min-width:0}
+.step-head .src{font-size:.82em;color:var(--muted)}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.8rem}
+@media (max-width:760px){.cells{grid-template-columns:1fr}}
+.cell{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.cell>h4{margin:0;font-size:.76em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.cell ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.3rem}
+.say{font-family:var(--mono);font-size:.9em;background:var(--code-bg);color:var(--code-fg);border-radius:8px 8px 8px 2px;padding:.6rem .85rem;overflow-wrap:anywhere}
+.say+.say{margin-top:.1rem}
+.say.sua{background:transparent;color:var(--fg);border:1.5px dashed var(--muted)}
+.done{border-top:1px dashed var(--line);padding-top:.9rem;font-size:.95em}
+.done b{color:var(--ray-ink)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.93em}
+th,td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+th{font-size:.8em;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.q{font-style:italic;color:var(--muted)}
+.num-col{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.3rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.cmp ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.95em;display:flex;flex-direction:column;gap:.25rem}
+.note{background:var(--ray-soft);border-radius:10px;padding:1rem 1.2rem;max-width:none}
+.hint{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--code-bg);color:var(--code-fg);font-size:.75rem;padding:.35rem .7rem;border-radius:999px;opacity:.85}
+@media (max-width:760px){.hint{display:none}}
+figure{margin:0;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#0B1220}
+figcaption{font-size:.85em;color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
+@media (max-width:620px){.pair{grid-template-columns:1fr}}
+.narrow{max-width:820px}
+footer{color:var(--muted);font-size:.88em}
+
+/* ảnh màn ngang cạnh ảnh điện thoại */
+.sizes{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr) minmax(0,1fr);gap:.8rem;align-items:start}
+@media (max-width:620px){.sizes{grid-template-columns:1fr 1fr}.sizes>img:first-child{grid-column:1/-1}}
+
+/* đoạn trích đặc tả */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem;font-size:.9em;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.doc .path{font-family:var(--mono);font-size:.8em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.5rem;overflow-wrap:anywhere}
+.doc h5{margin:.3rem 0 0;font-size:1em;font-weight:700}
+.doc ul,.doc ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:.3rem}
+.doc .gap{color:var(--muted);font-style:italic}
+
+/* bốn script */
+.scripts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:760px){.scripts{grid-template-columns:1fr}}
+.script{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.script code{align-self:flex-start}
+.script .ask{font-weight:700;font-size:1.1em;line-height:1.3}
+.script p{color:var(--muted);font-size:.95em}
+</style>
+
+<div class="wrap">
+
+<header class="top" data-slide>
+  <div class="ray"></div>
+  <span class="eyebrow">Khoa học tự nhiên 9</span>
+  <h1>Từ video đã duyệt đến một thí nghiệm ảo trên web</h1>
+  <p class="lede">Quy trình làm simulator thanh trượt cho một bài chương Ánh sáng bằng Claude Code và skill <code>simulator-khtn</code>. Người làm không viết code: gõ yêu cầu, duyệt ở hai mốc, xem ảnh chụp, rồi tự đưa lên trang web của mình.</p>
+  <ul class="facts">
+    <li><b>6</b><span>bước, đánh số đúng như trong skill</span></li>
+    <li><b>2</b><span>mốc dừng chờ người duyệt</span></li>
+    <li><b>4</b><span>nhóm kiểm tự động trước khi người xem</span></li>
+    <li><b>4</b><span>việc người làm phải tự làm</span></li>
+  </ul>
+  <figure>
+    <img src="quy-trinh-simulator-anh/bai06-1366-mac-dinh.jpg" alt="Simulator Phản xạ toàn phần lúc mới mở: bản bán trụ thuỷ tinh trên đĩa chia độ, i = 30°, r = 48,6°, hai thanh độ sáng, thanh trượt góc tới ở cột phải" width="1366" height="768">
+    <figcaption>Simulator "Phản xạ toàn phần" (Bài 6) lúc mới mở, cỡ màn 1366×768. Các ảnh trên trang này đều lấy từ simulator đó, trừ một ảnh so sánh ở phần "Hai loại simulator".</figcaption>
+  </figure>
+</header>
+
+<section id="vai-tro" data-slide>
+  <span class="eyebrow">Simulator để làm gì</span>
+  <h2>Video dạy lý thuyết, simulator để kiểm chứng</h2>
+  <ul class="rules">
+    <li><h3>Video chiếu một lần</h3><p>Video dựng hiện tượng, chạy thí nghiệm một lần và rút ra công thức. Thử nhiều giá trị không phải việc của video.</p></li>
+    <li><h3>Học sinh tự đổi số</h3><p>Simulator cho học sinh chỉnh thông số và thấy công thức vẫn đúng ở mọi giá trị, kể cả giá trị video không chiếu.</p></li>
+    <li><h3>Đoán trước, kiểm sau</h3><p>Bấm "Dự đoán trước", kết quả ẩn đi. Học sinh đoán bằng một thao tác, rồi bấm "Kiểm chứng" để thấy số thật. Không chấm điểm, chỉ cho thấy lệch ở đâu.</p></li>
+  </ul>
+  <div class="two">
+    <div class="cmp"><span class="eyebrow">Điều kiện bắt đầu</span><h3>Hai thứ phải có trước</h3>
+      <ul><li>Video của bài đã qua bước 4 của skill <code>video-khtn</code>: khung tĩnh, tức bố cục, đã được duyệt</li><li>Đã có module vật lý của video trong <code>video/baiNN-&lt;tên&gt;/scripts/</code></li><li>Thiếu một trong hai thì Claude báo và làm video trước</li></ul></div>
+    <div class="cmp"><span class="eyebrow">Simulator không dựng từ đầu</span><h3>Lấy từ ba chỗ có sẵn</h3>
+      <ul><li>Từ video: hình sân khấu, ví dụ số, module vật lý</li><li>Từ bộ quy ước: màu và ký hiệu của chương</li><li>Từ khung HTML chung: bố cục, cỡ chữ, nút, thanh trượt</li><li>Phần một bài tự viết chỉ còn hình, phần tính, công thức, bảng, đồ thị và cách học sinh đoán</li></ul></div>
+  </div>
+  <figure class="narrow">
+    <img src="quy-trinh-simulator-anh/bai06-1366-du-doan.jpg" alt="Đang dự đoán: tia phản xạ, tia khúc xạ và góc tới hạn bị ẩn; cột phải có thanh trượt để học sinh đặt góc tới hạn mình đoán" width="1366" height="768" loading="lazy">
+    <figcaption>Bài 6 sau khi bấm "Dự đoán trước": r và góc tới hạn hiện dấu "?", hai tia ló bị ẩn. Học sinh kéo vạch nét đứt trên hình hoặc dùng thanh trượt để đặt góc tới hạn mình đoán, rồi bấm "Kiểm chứng".</figcaption>
+  </figure>
+</section>
+
+<section id="tong-quan" data-slide>
+  <span class="eyebrow">Tổng quan</span>
+  <h2>Sáu bước, hai mốc dừng</h2>
+  <div class="legend">
+    <span><span class="tag stop">Dừng</span> Claude dừng lại, chờ duyệt</span>
+    <span><span class="tag auto">Tự chạy</span> không cần duyệt</span>
+    <span><span class="tag hand">Làm tay</span> người làm tự thao tác</span>
+  </div>
+  <div class="map">
+    <div class="phase"><h3>A · Trên giấy</h3><ol>
+      <li><a href="#b1" class="is-stop"><span class="n">1</span><span class="t">Đặc tả <small><code>dac-ta.md</code></small><span class="tag stop">Dừng</span></span></a></li>
+      <li><a href="#b2"><span class="n">2</span><span class="t">Bảng đối chiếu từ module vật lý<span class="tag auto">Tự chạy</span></span></a></li>
+    </ol></div>
+    <div class="phase"><h3>B · Dựng và kiểm</h3><ol>
+      <li><a href="#b3"><span class="n">3</span><span class="t">HTML trên khung chung<span class="tag auto">Tự chạy</span></span></a></li>
+      <li><a href="#b4"><span class="n">4</span><span class="t">Kiểm bằng máy<span class="tag auto">Tự chạy</span></span></a></li>
+    </ol></div>
+    <div class="phase"><h3>C · Duyệt và đưa lên web</h3><ol>
+      <li><a href="#b5" class="is-stop"><span class="n">5</span><span class="t">Xem ảnh chụp<span class="tag stop">Dừng</span></span></a></li>
+      <li><a href="#b6"><span class="n">6</span><span class="t">Lên web, người làm tự đưa lên<span class="tag hand">Làm tay</span></span></a></li>
+    </ol></div>
+  </div>
+  <p class="note">Số bước trên trang này trùng số bước của skill <code>simulator-khtn</code>. Khi gõ "làm bước 5" hay "duyệt bước 1", Claude hiểu đúng bước đó. Chú ý: "bước 4" của skill video là bước khác.</p>
+  <div class="legend"><span><span class="say" style="padding:.15rem .6rem">câu</span> câu đã gõ thật khi làm Bài 6</span><span><span class="say sua" style="padding:.15rem .6rem">câu</span> câu viết lại cho Bài 6 từ câu đã gõ ở một bài quang khác</span></div>
+</section>
+
+<section id="b1" class="step is-stop" data-slide>
+  <div class="step-head">
+    <span class="num">1</span>
+    <div class="ttl"><h2>Viết đặc tả</h2><span class="src">Skill <code>simulator-khtn</code>, bước 1 · mẫu các mục ở <code>references/dac-ta-simulator.md</code></span></div>
+    <span class="tag stop">Dừng · chờ duyệt</span>
+  </div>
+  <div class="cells">
+    <div class="cell"><h4>Gõ</h4><div class="say sua">/simulator-khtn làm simulator cho Bài 6 phản xạ toàn phần</div><div class="say">Duyệt, nhưng bỏ chất khác và môi trường phía trên: chỉ thuỷ tinh/nước với không khí như video. Sửa đặc tả rồi sang bước 2.</div></div>
+    <div class="cell"><h4>Claude làm</h4><ul><li>Đọc plan của video, module vật lý <code>phan_xa.py</code>, câu hỏi của video</li><li>Viết đặc tả theo mười mục: vì sao có simulator, thông số, công thức sống, bảng và đồ thị, cách dự đoán, nút ví dụ, giá trị biên, phiếu hoạt động, giả định, ký hiệu và màu mới</li><li>Thêm ký hiệu, màu mới vào <code>quy-uoc/</code> trước khi viết HTML (Bài 6 thêm hai màu cho chế độ sáng)</li><li>Cuối đặc tả ghi các điểm cần duyệt, mỗi điểm một đề xuất kèm phương án thay thế</li></ul></div>
+    <div class="cell"><h4>Nhận về</h4><p><code>video/&lt;bài&gt;/simulator/dac-ta.md</code>. Cột kết quả của bảng nút ví dụ còn để trống, bước 2 điền.</p></div>
+    <div class="cell"><h4>Kiểm</h4><ul><li>Câu hỏi dẫn sang chép đúng câu của video</li><li>Có quan niệm sai, kèm số liệu cho thấy nó sai ở đâu</li><li>Chỉ có những gì video có: Bài 6 bỏ chất khác, chỉ giữ thuỷ tinh, nước và không khí</li><li>Mỗi ví dụ số trong video có một nút, và có nút trả lời câu hỏi dẫn sang</li><li>Mỗi chỗ công thức suy biến có một câu chữ, ví dụ sin r &gt; 1</li></ul></div>
+  </div>
+  <figure>
+    <div class="doc">
+      <div class="path">dac-ta.md của Bài 6 · trích</div>
+      <h5>1. Vì sao có simulator này</h5>
+      <ul>
+        <li><b>Câu hỏi dẫn sang:</b> câu hỏi cảnh 1 video chính, chép nguyên văn: "Chùm ló ra không khí đã đi đâu?"</li>
+        <li><b>Quan niệm sai cần phá:</b> "Tia khúc xạ tắt vì ánh sáng yếu đi hoặc bị hấp thụ." Hai thanh độ sáng đặt cạnh nhau, cộng lại luôn 100 %: thuỷ tinh → không khí, ở i = 40° tia khúc xạ 75,5 %, tia phản xạ 24,5 %; ở góc tới hạn tia khúc xạ 0 %, tia phản xạ 100 %.</li>
+        <li>"Góc tới đủ lớn thì chiều nào cũng phản xạ toàn phần." Lật chiều (không khí → thuỷ tinh), kéo i đến 89°: r chỉ tiến sát 41,8°, tia khúc xạ không tắt.</li>
+      </ul>
+      <span class="gap">…</span>
+      <h5>6. Preset khớp video</h5>
+      <ul>
+        <li><b>Chùm ló đi đâu?</b> (cảnh 1, 7) · thuỷ tinh → không khí, i = 60° · sin r ≈ 1,299 &gt; 1: không có tia khúc xạ; góc tới hạn ≈ 41,8°; phản xạ 100 %</li>
+        <li>Nút đầu trả lời câu hỏi dẫn sang ở mục 1.</li>
+      </ul>
+    </div>
+    <figcaption>Hai đoạn trong đặc tả thật của Bài 6. Mục 1 nói simulator phá quan niệm sai nào, bằng số nào. Mục 6 là bảng nút ví dụ; cột kết quả do script ở bước 2 điền.</figcaption>
+  </figure>
+  <p class="done"><b>Xong khi:</b> người làm đã trả lời các điểm cần duyệt và nói "duyệt". Trước lúc đó Claude không viết HTML. Sửa đặc tả rẻ hơn sửa một trang HTML đã dựng.</p>
+</section>
+
+<section id="b2" class="step" data-slide>
+  <div class="step-head">
+    <span class="num">2</span>
+    <div class="ttl"><h2>Bảng đối chiếu từ module vật lý</h2><span class="src">Skill <code>simulator-khtn</code>, bước 2</span></div>
+    <span class="tag auto">Tự chạy</span>
+  </div>
+  <div class="cells">
+    <div class="cell"><h4>Gõ</h4><p>Không gõ riêng. Câu duyệt ở bước 1 đã có "rồi sang bước 2", Claude chạy luôn.</p></div>
+    <div class="cell"><h4>Claude làm</h4><ul><li>Gọi đúng module vật lý mà video dùng</li><li>Tính kết quả cho mọi nút ví dụ, mọi giá trị biên và một lưới giá trị đều trên toàn khoảng thông số</li><li>Điền cột kết quả của bảng nút ví dụ trong <code>dac-ta.md</code> từ file này</li></ul></div>
+    <div class="cell"><h4>Nhận về</h4><p><code>simulator/doi-chieu.json</code>: danh sách trường hợp, mỗi trường hợp có đầu vào và kết quả. Bài 6 có 380 trường hợp: sáu nút ví dụ, các giá trị biên, và góc tới 0°, 1°, …, 89° cho cả bốn cặp chất và chiều.</p></div>
+    <div class="cell"><h4>Kiểm</h4><p>Không cần duyệt. Bước này để mọi con số trên simulator có cùng nguồn với video. Không ai tính tay cột kết quả.</p></div>
+  </div>
+  <p class="done"><b>Xong khi:</b> bảng nút ví dụ trong đặc tả đã có số, và <code>doi-chieu.json</code> có đủ các giá trị biên đã liệt kê ở bước 1.</p>
+</section>
+
+<section id="b3" class="step" data-slide>
+  <div class="step-head">
+    <span class="num">3</span>
+    <div class="ttl"><h2>Viết HTML trên khung chung</h2><span class="src">Skill <code>simulator-khtn</code>, bước 3 · quy tắc ở <code>references/giao-dien.md</code></span></div>
+    <span class="tag auto">Tự chạy</span>
+  </div>
+  <div class="cells">
+    <div class="cell"><h4>Gõ</h4><div class="say">Sang bước 3: viết HTML trên khung rồi chạy bước 4.</div></div>
+    <div class="cell"><h4>Claude làm</h4><ul><li>Chép <code>references/mau/khung.html</code> thành <code>simulator/&lt;tên&gt;-baiNN.html</code></li><li>Điền các chỗ đánh dấu <code>BÀI:</code>: tiêu đề, câu hỏi dẫn sang, nút ví dụ, hình sân khấu, công thức sống, bảng, đồ thị, phiếu hoạt động</li><li>Viết lại phần tính của module Python bằng JavaScript, đặt riêng trong khối <code>vat-ly</code></li></ul></div>
+    <div class="cell"><h4>Nhận về</h4><p>Một file HTML duy nhất, không tải gì từ mạng. Giáo viên mở thẳng file trên máy ở lớp, không cần Internet.</p></div>
+    <div class="cell"><h4>Bốn điều bắt buộc</h4><ul><li>Không sửa hai đoạn <code>KHUNG vN</code>. Khung thiếu gì thì sửa <code>khung.html</code>, tăng số phiên bản, chép lại vào mọi bài</li><li>Khối <code>vat-ly</code> chỉ có hàm tính, không đụng giao diện</li><li>Màu đại lượng khai báo một lần, chép từ bảng màu, có bản cho chế độ sáng</li><li>Cuối mỗi lần vẽ lại gọi <code>K.soatChu()</code> để báo <code>NaN</code>, <code>undefined</code>, <code>-0</code> trên màn</li></ul></div>
+  </div>
+  <p class="done"><b>Xong khi:</b> file mở được trong trình duyệt và có đủ mọi mục của đặc tả. Chưa gửi người làm xem: bước 4 kiểm trước.</p>
+</section>
+
+<section id="b4" class="step" data-slide>
+  <div class="step-head">
+    <span class="num">4</span>
+    <div class="ttl"><h2>Kiểm bằng máy</h2><span class="src">Skill <code>simulator-khtn</code>, bước 4 · các phép kiểm ở phần <a href="#script">Kiểm tự động</a></span></div>
+    <span class="tag auto">Tự chạy</span>
+  </div>
+  <div class="cells">
+    <div class="cell"><h4>Gõ</h4><p>Thường không gõ riêng: câu giao bước 3 đã kèm "rồi chạy bước 4". Sau khi sửa khung chung thì gõ để kiểm lại các bài đã xong:</p><div class="say sua">Sửa khung xong, chạy lại bước 4 cho các simulator Bài 5–10.</div></div>
+    <div class="cell"><h4>Claude làm</h4><ul><li>Chạy bốn nhóm kiểm</li><li>Nhóm nào báo lỗi thì sửa simulator rồi chạy lại cả bốn</li></ul></div>
+    <div class="cell"><h4>Nhận về</h4><ul><li>Kết quả từng nhóm kiểm, ví dụ Bài 6: phần tính khớp module Python ở 4940/4940 phép so</li><li>Ảnh chụp ở ba cỡ màn ngang trong <code>simulator/anh/</code>, dùng ở bước 5</li></ul></div>
+    <div class="cell"><h4>Không được làm</h4><ul><li>Sửa <code>doi-chieu.json</code> bằng tay cho khớp</li><li>Sửa đoạn KHUNG cho qua kiểm</li></ul></div>
+  </div>
+  <p class="note">Repo không kèm script kiểm: Claude Code viết script cho bài (ví dụ Python + Playwright với Chromium chạy ngầm), hoặc người làm kiểm bằng tay.</p>
+  <p class="done"><b>Xong khi:</b> cả bốn nhóm kiểm đạt. Lỗi máy thấy được thì máy bắt ở đây, để bước 5 người làm chỉ còn xem những thứ máy không thấy.</p>
+</section>
+
+<section id="b5" class="step is-stop" data-slide>
+  <div class="step-head">
+    <span class="num">5</span>
+    <div class="ttl"><h2>Xem ảnh chụp</h2><span class="src">Skill <code>simulator-khtn</code>, bước 5</span></div>
+    <span class="tag stop">Dừng · chờ duyệt</span>
+  </div>
+  <div class="cells">
+    <div class="cell"><h4>Gõ</h4><div class="say">Duyệt simulator Bài 6.</div></div>
+    <div class="cell"><h4>Nhận về</h4><p>Ảnh trong <code>simulator/anh/</code>: ít nhất cỡ 1366×768 và 1920×1080, ở trạng thái mặc định và sau khi bấm nút ví dụ đầu tiên. Màn điện thoại dọc chưa có phép kiểm tự động: Claude mở cỡ 375×812 trong trình duyệt và xem bằng mắt.</p></div>
+    <div class="cell"><h4>Kiểm bằng mắt</h4><ul><li>Hình sân khấu có đúng hình của video không: cùng vật, cùng góc nhìn, cùng nhãn</li><li>Bấm từng nút ví dụ, số trên màn có khớp bảng trong đặc tả không</li><li>Ở mỗi giá trị biên, câu giải thích có đúng không</li><li>Nhãn có đè lên nhau hoặc đè lên tia không</li></ul></div>
+    <div class="cell"><h4>Cách yêu cầu sửa</h4><div class="say">phần chiều truyền tia sáng, chuyển thành 1 dòng với button xoay?</div><div class="say">thấu kính hội tụ thì F bên phải, thấu kính phân kì thì F bên trái</div><p>Hai câu trên gõ khi duyệt Bài 5 và Bài 8. Một câu, một chỗ cần sửa. Các lỗi khác ở phần <a href="#loi">Lỗi hay gặp</a>.</p></div>
+  </div>
+  <figure>
+    <div class="pair">
+      <img src="quy-trinh-simulator-anh/bai06-1366-mac-dinh.jpg" alt="Trạng thái mặc định: thuỷ tinh ra không khí, i = 30°, tia khúc xạ 94,5 %" width="1366" height="768" loading="lazy">
+      <img src="quy-trinh-simulator-anh/bai06-1366-vi-du-chum-lo.jpg" alt="Sau khi bấm nút Chùm ló đi đâu?: i = 60°, r không có, tia phản xạ 100 %, dòng chữ Phản xạ toàn phần" width="1366" height="768" loading="lazy">
+    </div>
+    <figcaption>Trái: trạng thái mặc định. Phải: sau khi bấm nút ví dụ "Chùm ló đi đâu?", nút trả lời câu hỏi của video. Số trên màn (r không có, phản xạ 100 %) khớp dòng đầu bảng nút ví dụ trong đặc tả. Cả hai ở cỡ 1366×768.</figcaption>
+  </figure>
+  <figure>
+    <div class="sizes">
+      <img src="quy-trinh-simulator-anh/bai06-1920-vi-du-chum-lo.jpg" alt="Cỡ 1920×1080, nút Chùm ló đi đâu?" width="1600" height="900" loading="lazy">
+      <img src="quy-trinh-simulator-anh/bai06-375-mac-dinh.jpg" alt="Điện thoại dọc 375×812: một cột, nút ví dụ thành một hàng cuộn ngang, hình ở trên, thanh trượt bên dưới" width="500" height="1082" loading="lazy">
+      <img src="quy-trinh-simulator-anh/bai06-375-cong-thuc.jpg" alt="Điện thoại dọc 375×812 khi cuộn xuống: hình dính ở đầu màn, khối công thức sin r lớn hơn 1, hai điều kiện đều đánh dấu" width="500" height="1082" loading="lazy">
+    </div>
+    <figcaption>Cùng simulator ở hai loại màn. Trái: 1920×1080, nút "Chùm ló đi đâu?". Giữa và phải: điện thoại dọc 375×812, lúc mới mở và khi cuộn xuống khối công thức; hình dính ở đầu màn. Bài 6 làm khi chỉ chốt màn ngang; bố cục dọc này do khung v7 thêm sau, bài không sửa gì.</figcaption>
+  </figure>
+  <p class="done"><b>Xong khi:</b> người làm nói "duyệt". Sửa nhỏ thì Claude sửa, chạy lại bước 4, gửi ảnh mới; không quay lại bước 1 trừ khi đổi điều đã ghi trong đặc tả.</p>
+</section>
+
+<section id="b6" class="step" data-slide>
+  <div class="step-head">
+    <span class="num">6</span>
+    <div class="ttl"><h2>Đưa lên web</h2><span class="src">Skill <code>simulator-khtn</code>, bước 6</span></div>
+    <span class="tag hand">Làm tay</span>
+  </div>
+  <div class="cells">
+    <div class="cell"><h4>Người làm</h4><p>Đưa file <code>simulator/&lt;tên&gt;-baiNN.html</code> lên trang web của mình, hoặc chép vào máy ở lớp và mở thẳng bằng trình duyệt. Bản trong thư mục bài là bản gốc; sửa thì sửa ở đó rồi đưa lên lại.</p></div>
+    <div class="cell"><h4>Tuỳ chọn</h4><p>Có trang bài học trên web thì điền địa chỉ trang đó vào dòng <code>&lt;meta name="trang-bai"&gt;</code> của simulator, để có nút "← Về bài học".</p></div>
+  </div>
+  <p class="done"><b>Xong khi:</b> simulator mở được ở địa chỉ sẽ đưa vào mô tả video. Claude không đăng nhập và không đưa lên web thay.</p>
+</section>
+
+<section id="hai-loai" data-slide>
+  <span class="eyebrow">Hai loại đã làm</span>
+  <h2>Thanh trượt và phòng thí nghiệm ảo</h2>
+  <div class="pair">
+    <figure><img src="quy-trinh-simulator-anh/bai06-1366-vi-du-chum-lo.jpg" alt="Simulator thanh trượt Bài 6: đĩa chia độ, tia sáng, thanh trượt góc tới, nhóm chọn chất và chiều truyền" width="1366" height="768" loading="lazy"><figcaption>Thanh trượt: "Phản xạ toàn phần" (Bài 6). Hình vẽ lại đúng hình của video; học sinh đổi góc tới, chất và chiều truyền.</figcaption></figure>
+    <figure><img src="quy-trinh-simulator-anh/ptn-1366-loi-von-ke.jpg" alt="Phòng thí nghiệm ảo Bài 11 ở nút Lỗi: V nối tiếp: vôn kế bị đánh dấu ✗, ghi chú giải thích vì sao ampe kế chỉ 0" width="1366" height="768" loading="lazy"><figcaption>Phòng thí nghiệm ảo: "Định luật Ohm" (Bài 11, chương Điện) ở nút "Lỗi: V nối tiếp". Học sinh tự lấy dây, cắm chốt, và thấy hậu quả của một cách mắc sai.</figcaption></figure>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Phần</th><th>Thanh trượt · Ánh sáng, Bài 5–10</th><th>Phòng thí nghiệm ảo · Điện, Bài 11–13</th></tr></thead>
+    <tbody>
+      <tr><td>Sân khấu</td><td>Hình vẽ sẵn như trong video; số và tia đổi theo thanh trượt, kéo được một số vật trên hình</td><td>Bàn lắp: dụng cụ vẽ như vật thật, học sinh lấy dây ở khay, kéo phích vào chốt, nhân bản dụng cụ</td></tr>
+      <tr><td>Cột điều khiển</td><td>Thanh trượt, nhóm chọn, khối dự đoán</td><td>Phiếu năm bước: mục đích, lắp mạch, đo và ghi, đo tiếp, kết luận</td></tr>
+      <tr><td>Bảng số liệu</td><td>Thêm một dòng mỗi lần thả thanh trượt</td><td>Thêm một dòng khi học sinh bấm "Ghi vào bảng"; nhóm dòng theo điện trở</td></tr>
+      <tr><td>Dự đoán</td><td>Đoán kết quả của thông số đang chọn, ví dụ kéo vạch góc tới hạn tới chỗ mình đoán</td><td>Đoán số chỉ của ampe kế trước khi đóng công tắc; được bỏ qua</td></tr>
+      <tr><td>Nút ví dụ</td><td>Mỗi ví dụ số của video một nút</td><td>Thêm các nút "Lỗi": ampe kế song song, vôn kế nối tiếp, ngược chốt</td></tr>
+      <tr><td>Phần tính</td><td>Công thức của module vật lý</td><td>Công thức của module, qua một bộ giải mạch chung</td></tr>
+      <tr><td>Kiểm tự động</td><td>Bốn nhóm kiểm của bước 4</td><td>Bốn nhóm kiểm, thêm một phép thử thao tác viết riêng cho bài</td></tr>
+      <tr><td>Màn dọc</td><td>Làm khi chỉ chốt màn ngang; khung v7 thêm bố cục dọc sau</td><td>Yêu cầu dùng tốt trên điện thoại ngay từ đầu</td></tr>
+    </tbody>
+  </table></div>
+  <p>Chương Ánh sáng có simulator cho Bài 5, 6, 7, 8 và 10; Bài 9 mới có đặc tả. Phòng thí nghiệm ảo bắt đầu ở Bài 12, rồi Bài 11 và Bài 13 chép bộ máy bàn lắp của Bài 12. Cả hai loại dùng cùng khung v7 cho phần chung: chữ, màu giao diện, hàng ví dụ, khối dự đoán, chế độ sáng/tối, dấu bản quyền.</p>
+</section>
+
+<section id="nguon-chung" data-slide>
+  <span class="eyebrow">Dùng chung cho mọi bài</span>
+  <h2>Ba nguồn, sửa một chỗ</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Nguồn</th><th>Chứa gì</th><th>Khi bài cần thêm</th></tr></thead>
+    <tbody>
+      <tr><td>Sổ ký hiệu<br><code>quy-uoc/chung/ky-hieu.md</code><br><code>quy-uoc/&lt;chương&gt;/ky-hieu.md</code></td><td>Cách viết số (dấu phẩy thập phân), ký hiệu, tên gọi, đơn vị của từng đại lượng trong chương</td><td>Thêm dòng vào file của chương trước khi viết HTML</td></tr>
+      <tr><td>Bảng màu<br><code>quy-uoc/chung/bang-mau.md</code><br><code>quy-uoc/&lt;chương&gt;/bang-mau.md</code></td><td>Màu nền, chữ, nút; màu của từng đại lượng (U, I, R, tia sáng…) ở chế độ tối và chế độ sáng</td><td>Thêm dòng vào file của chương; bước 4 so trang với bảng</td></tr>
+      <tr><td>Khung HTML<br><code>references/mau/khung.html</code></td><td>Bố cục, cỡ chữ, nút, thanh trượt, khối dự đoán, bảng, công tắc sáng/tối, dấu bản quyền, chân trang</td><td>Sửa khung, tăng số phiên bản, chép lại vào mọi simulator; bước 4 báo file còn khung cũ</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Vì sao không đặt màu, ký hiệu, kiểu nút riêng cho một bài</h3>
+  <ul class="rules">
+    <li><h3>Học sinh không phải học lại</h3><p>Xem video xong mở simulator, cùng đại lượng thì cùng màu, cùng ký hiệu. Sang bài sau, nút và thanh trượt vẫn ở chỗ cũ.</p></li>
+    <li><h3>Đổi một lần, mọi bài theo</h3><p>Đổi chữ của dấu bản quyền chỉ sửa một dòng trong khung rồi chép lại. Công tắc sáng/tối thêm ở khung v4, điện thoại dọc ở khung v7, mọi bài đều có.</p></li>
+    <li><h3>Máy có chỗ để so</h3><p>Màu và khung có một bản gốc thì máy kiểm được. Màu đặt riêng trong một bài thì không có gì để so.</p></li>
+  </ul>
+  <figure class="narrow">
+    <img src="quy-trinh-simulator-anh/bai06-1366-sang.jpg" alt="Simulator Bài 6 ở chế độ sáng, nút Gần góc tới hạn: nền sáng, tia sáng màu xanh tím, phản xạ 24,5 %, khúc xạ 75,5 %" width="1366" height="768" loading="lazy">
+    <figcaption>Chế độ sáng của simulator Bài 6, nút "Gần góc tới hạn". Công tắc ở góc trên bên phải. Trên nền sáng, tia sáng đổi từ vàng sang xanh tím và các màu đại lượng đậm hơn.</figcaption>
+  </figure>
+</section>
+
+<section id="script" data-slide>
+  <span class="eyebrow">Bước 4, viết cho người không đọc code</span>
+  <h2>Kiểm tự động: bốn nhóm</h2>
+  <div class="scripts">
+    <div class="script"><code>Khung</code><span class="ask">Khung chung có bị sửa không?</span><p>So hai đoạn khung trong trang với bản mẫu, từng ký tự. Kiểm trang có đủ các phần bắt buộc (sân khấu, nút dự đoán, nút đặt lại, bảng, phiếu hoạt động). Kiểm trang không tải gì từ mạng, để mở được ở lớp không có Internet.</p></div>
+    <div class="script"><code>Màu</code><span class="ask">Màu có đúng bảng màu không?</span><p>Mỗi màu khai báo trong trang được so với bảng màu chung và bảng màu của chương. Màu nút, viền, nền không được trùng màu của một đại lượng, để học sinh không nhầm nút với dòng điện hay tia sáng.</p></div>
+    <div class="script"><code>Số liệu</code><span class="ask">Số trên simulator có giống số của video không?</span><p>Chạy phần tính của trang với mọi trường hợp trong <code>doi-chieu.json</code> (nút ví dụ, giá trị biên, lưới giá trị đều) và so với kết quả module Python của video. Một phép lệch là không đạt.</p></div>
+    <div class="script"><code>Giao diện</code><span class="ask">Học sinh bấm thử thì có hỏng không?</span><p>Mở trang trong trình duyệt chạy ngầm ở 1280×720, 1366×768, 1920×1080. Bấm mọi lựa chọn, kéo mọi thanh trượt hết khoảng, bấm mọi nút ví dụ, chạy một vòng dự đoán. Báo chữ hỏng (<code>NaN</code>, <code>undefined</code>), lỗi, thanh cuộn ngang, chữ nhỏ hơn 16 px, và màn đầu phải cuộn mới thấy nút. Chụp ảnh cho bước 5.</p></div>
+  </div>
+  <p class="note">Repo không kèm script kiểm: Claude Code viết script cho bài (ví dụ Python + Playwright với Chromium chạy ngầm), hoặc người làm kiểm bằng tay. Chưa có phép kiểm tự động cho điện thoại dọc 375×812: Claude mở cỡ đó trong trình duyệt và xem bằng mắt. Phép thử thao tác của phòng thí nghiệm ảo (nối dây, kéo, mắc sai, 375×812) viết riêng cho từng bài, không nằm trong skill.</p>
+</section>
+
+<section id="loi" data-slide>
+  <span class="eyebrow">Rút từ các lần duyệt chương Ánh sáng</span>
+  <h2>Lỗi hay gặp và nên bắt ở bước nào</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Lỗi</th><th>Câu yêu cầu sửa đã dùng</th><th>Bài</th><th>Bắt ở bước</th></tr></thead>
+    <tbody>
+      <tr><td>Bố cục rối, điều khiển xa hình</td><td class="q">có thể sắp xếp gọn hơn chút được không? phần bảng điều khiển để ngay bên phải của hình vẽ, còn các phần giải thích ở bên dưới?</td><td class="num-col">5</td><td>Khung (đã sửa cho mọi bài)</td></tr>
+      <tr><td>Điều khiển chiếm nhiều chỗ</td><td class="q">phần chiều truyền tia sáng, chuyển thành 1 dòng với button xoay?</td><td class="num-col">5</td><td>5</td></tr>
+      <tr><td>Có thứ video không có</td><td class="q">Duyệt, nhưng bỏ chất khác và môi trường phía trên: chỉ thuỷ tinh/nước với không khí như video.</td><td class="num-col">6</td><td>1</td></tr>
+      <tr><td>Đơn vị không theo SGK</td><td class="q">3. Bài 5: tốc độ ánh sáng chân không c = 3x10^8 m/s (k dùng đơn vị km/s)</td><td class="num-col">5</td><td>1 · sổ ký hiệu</td></tr>
+      <tr><td>Công thức viết khác SGK</td><td class="q">2. Bài 7: Góc lệch D = i1+r2-A</td><td class="num-col">7</td><td>1</td></tr>
+      <tr><td>Quy ước hình khác video</td><td class="q">thấu kính hội tụ thì F bên phải, thấu kính phân kì thì F bên trái</td><td class="num-col">8, 10</td><td>1</td></tr>
+      <tr><td>Hiệu ứng không có trong video</td><td class="q">Bỏ quầng tia trong simulator HTML (khung.html và các simulator đã dựng) cho khớp video.</td><td class="num-col">mọi bài</td><td>5 · so với video</td></tr>
+      <tr><td>Vỡ bố cục khi màn hẹp</td><td class="q">file html bị lỗi khi co nhỏ màn hình<br>như vậy có lỗi trên điện thoại không?</td><td class="num-col">mọi bài</td><td>5 · xem 375×812</td></tr>
+      <tr><td>Dòng bản quyền đè nội dung</td><td class="q">cho cái copyright chiếm 1 phần màn hình cố định, không để nó đè lên các nội dung khác</td><td class="num-col">mọi bài</td><td>Khung (đã sửa cho mọi bài)</td></tr>
+      <tr><td>Thiếu đường về trang bài học</td><td class="q">trang simulator chưa có nút để trở về bài học</td><td class="num-col">mọi bài</td><td>6 · thử trên web</td></tr>
+      <tr><td>Chân trang khác các trang web</td><td class="q">phần footer trong thí nghiệm ảo bị thiếu so với các trang khác</td><td class="num-col">mọi bài</td><td>6 · thử trên web</td></tr>
+    </tbody>
+  </table></div>
+  <p>Nửa đầu bảng là chỗ simulator khác video hoặc khác SGK: chất thêm vào, đơn vị, cách viết công thức, vị trí tiêu điểm, quầng tia. Các lỗi này rẻ nhất khi bắt ở đặc tả, trước khi có dòng HTML nào. Nửa sau là lỗi chung của mọi bài: bố cục, màn hẹp, dòng bản quyền, nút về bài học, chân trang. Chúng được sửa một lần trong khung chung rồi chép lại cho mọi simulator.</p>
+</section>
+
+<section id="video" data-slide>
+  <span class="eyebrow">Hai skill nối với nhau</span>
+  <h2>Liên kết với video</h2>
+  <ul class="rules">
+    <li><h3>Cảnh cuối video là câu hỏi</h3><p>Video kết bằng một câu hỏi mà simulator trả lời được. Câu đó chép nguyên văn lên đầu simulator, và ít nhất một nút ví dụ trả lời đúng câu đó.</p></li>
+    <li><h3>Theo quyết định của video</h3><p>Điều đã chốt ở plan video thì simulator theo, không chọn lại. Bài 5 không dùng <code>n₂₁</code>, nên simulator viết <code>n₂ / n₁</code>.</p></li>
+    <li><h3>Lên web trước khi đăng video</h3><p>Skill <code>youtube-khtn</code> đưa link simulator vào mô tả video. Simulator chưa lên web thì link trong mô tả không mở được.</p></li>
+  </ul>
+  <p>Một simulator có thể phục vụ nhiều video của cùng bài: thêm dòng vào bảng số liệu thay vì làm simulator thứ hai. Có trang bài học trên web thì simulator có thể có nút "← Về bài học" trỏ về trang đó.</p>
+</section>
+
+<section id="tom-tat" data-slide>
+  <span class="eyebrow">Tóm tắt một trang</span>
+  <h2>Việc người làm phải tự làm</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Bước</th><th>Việc của người làm</th><th>Loại</th></tr></thead>
+    <tbody>
+      <tr><td class="num-col">1</td><td>Đọc đặc tả, trả lời các điểm cần duyệt, nói "duyệt"</td><td><span class="tag stop">Duyệt</span></td></tr>
+      <tr><td class="num-col">5</td><td>Xem ảnh chụp; mở simulator, bấm từng nút ví dụ và kéo thanh trượt tới các giá trị biên</td><td><span class="tag hand">Làm tay</span></td></tr>
+      <tr><td class="num-col">5</td><td>Gửi yêu cầu sửa cho tới khi ổn, nói "duyệt"</td><td><span class="tag stop">Duyệt</span></td></tr>
+      <tr><td class="num-col">6</td><td>Đưa file HTML của simulator lên trang web của mình</td><td><span class="tag hand">Làm tay</span></td></tr>
+    </tbody>
+  </table></div>
+  <footer>Nguồn: skill <code>simulator-khtn</code> trong repo. Ô chữ tối là ví dụ câu gõ cho Claude Code; ô viền nét đứt là câu viết lại cho Bài 6. Ảnh: simulator Bài 6, chụp lại ngày 30/11/2026; ảnh so sánh từ phòng thí nghiệm ảo Bài 11.</footer>
+</section>
+
+</div>
+<div class="hint" aria-hidden="true">← → chuyển phần</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('[data-slide]'));
+  function current(){
+    var best=0,y=window.scrollY+80;
+    slides.forEach(function(s,i){ if(s.getBoundingClientRect().top+window.scrollY<=y) best=i; });
+    return best;
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    var d=(e.key==='ArrowRight'||e.key==='PageDown')?1:(e.key==='ArrowLeft'||e.key==='PageUp')?-1:0;
+    if(!d) return;
+    var i=Math.max(0,Math.min(slides.length-1,current()+d));
+    e.preventDefault();
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+})();
+</script>

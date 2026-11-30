@@ -1,0 +1,23 @@
+# Video, âm thanh
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+*.aac
+*.ogg
+*.flac
+
+# Sách giáo khoa, sách giáo viên: chỉ để ở máy, không commit
+*.pdf
+nguon/
+
+# Môi trường, cache, sản phẩm render
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+media/
+.env
+.claude/settings.local.json
