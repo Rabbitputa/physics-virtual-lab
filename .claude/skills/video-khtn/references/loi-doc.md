@@ -138,7 +138,7 @@ Thêm `--kiem` để chỉ báo đoạn dài quá, không xuất. Ra
 cần đúng các tuỳ chọn này để làm phụ đề và credit nhạc. Nhạc nền do người dùng tự chọn,
 có giấy phép phù hợp; nhạc CC BY thì phải ghi tên tác giả trong mô tả.
 
-Sửa hình sau khi đã ghép thì làm lại từ bước 4 cho các cảnh đã sửa: nhịp, log, mốc lời đọc
+Sửa hình sau khi đã ghép thì làm lại từ mục 4 cho các cảnh đã sửa: nhịp, log, mốc lời đọc
 phải khớp bản render mới nhất.
 
 Hết lỗi thì chốt video: bước 7 của `SKILL.md`.

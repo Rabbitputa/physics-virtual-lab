@@ -65,8 +65,8 @@ Quy tắc:
   trong `scripts/` chạy từ gốc dự án**, bằng `.venv/bin/python`.
 - Trong code, đường dẫn tính từ vị trí file, không tính từ thư mục đang đứng.
 - Video chỉ để ở `output/`, không chép sang chỗ khác. Thư mục thu âm của một
-  video tên đúng bằng tên video bỏ đuôi chất lượng (`thau-kinh-2-tao-anh` ứng với
-  `output/thau-kinh-2-tao-anh-480p60.mp4`); `ghep_tieng.py` và `loi_doc.py` tìm
+  video tên đúng bằng tên video bỏ đuôi chất lượng (`thau-kinh-2-tao-anh-khong-phu-de`
+  ứng với `output/thau-kinh-2-tao-anh-khong-phu-de-480p60.mp4`); `ghep_tieng.py` và `loi_doc.py` tìm
   video theo tên đó, ưu tiên bản phân giải cao nhất.
 - Dự án dùng lại module của dự án khác thì nạp từ
   `video/<du-an-khac>/scripts/`, không chép file sang.

@@ -1,6 +1,6 @@
 ---
 name: youtube-khtn
-description: Chuẩn bị bộ upload YouTube cho một video KHTN đã chốt (đã có giọng đọc, nhạc nền, bản 1080p) — tiêu đề, mô tả có mục lục, link simulator trên web của người dùng và link nhạc nền, thẻ, phụ đề .srt khớp giọng đọc, ảnh thumbnail và bảng các mục phải chọn trong YouTube Studio. Không tự upload: người dùng upload tay theo trang hướng dẫn. Dùng khi người dùng muốn đăng, upload, đưa video lên YouTube, cần tiêu đề, mô tả, phụ đề, thumbnail cho video, hoặc muốn thêm chữ vào thumbnail đã đăng.
+description: "Chuẩn bị bộ upload YouTube cho một video KHTN đã chốt (đã có giọng đọc, nhạc nền, bản 1080p) — tiêu đề, mô tả có mục lục, link simulator trên web của người dùng và link nhạc nền, thẻ, phụ đề .srt khớp giọng đọc, ảnh thumbnail và bảng các mục phải chọn trong YouTube Studio. Không tự upload: người dùng upload tay theo trang hướng dẫn. Dùng khi người dùng muốn đăng, upload, đưa video lên YouTube, cần tiêu đề, mô tả, phụ đề, thumbnail cho video, hoặc muốn thêm chữ vào thumbnail đã đăng."
 ---
 
 # Chuẩn bị upload YouTube
