@@ -18,20 +18,15 @@ Tác giả: ThS. Bùi Thị Phương Thảo.
 Bạn nói với Claude Code bài nào cần làm. Skill dẫn Claude đi qua từng bước và **dừng lại
 chờ bạn duyệt** ở các mốc quan trọng: kịch bản, khung hình tĩnh, lời đọc. Mọi con số trên
 hình do code tính, không gõ tay. Cách làm và lý do của từng bước được giải thích trong hai
-trang hướng dẫn:
+trang hướng dẫn, xem trực tuyến được:
 
-- [`huong-dan/quy-trinh-lam-video.html`](huong-dan/quy-trinh-lam-video.html)
-- [`huong-dan/quy-trinh-lam-simulator.html`](huong-dan/quy-trinh-lam-simulator.html)
+- [Quy trình làm video](https://rabbitputa.github.io/physics-virtual-lab/huong-dan/quy-trinh-lam-video.html)
+- [Quy trình làm simulator](https://rabbitputa.github.io/physics-virtual-lab/huong-dan/quy-trinh-lam-simulator.html)
+- [Simulator mẫu: Phản xạ toàn phần (Bài 6)](https://rabbitputa.github.io/physics-virtual-lab/vi-du/phan-xa-toan-phan-bai06.html),
+  một simulator hoàn chỉnh làm theo quy trình này
 
-Mở hai file này bằng trình duyệt. Một simulator hoàn chỉnh làm theo quy trình này ở
-[`vi-du/phan-xa-toan-phan-bai06.html`](vi-du/phan-xa-toan-phan-bai06.html).
-
-Xem trực tuyến (link chạy khi repo đã bật GitHub Pages: Settings → Pages, branch `main`,
-thư mục `/ (root)`):
-
-- Quy trình làm video: https://rabbitputa.github.io/physics-virtual-lab/huong-dan/quy-trinh-lam-video.html
-- Quy trình làm simulator: https://rabbitputa.github.io/physics-virtual-lab/huong-dan/quy-trinh-lam-simulator.html
-- Simulator mẫu: https://rabbitputa.github.io/physics-virtual-lab/vi-du/phan-xa-toan-phan-bai06.html
+Các trang này cũng nằm trong repo (`huong-dan/`, `vi-du/`). Sau khi clone, mở file bằng
+trình duyệt là xem được, không cần mạng.
 
 ## Repo có gì
 
@@ -62,37 +57,71 @@ những gì bạn duyệt ở từng mốc.
 
 ## Cài đặt
 
-Đã dùng trên macOS. Linux cũng chạy được nếu cài đủ các gói tương ứng.
+Đã dùng trên macOS. Linux cũng chạy được nếu cài đủ các gói tương ứng. Các lệnh dưới đây
+gõ trong Terminal.
 
-1. Cài [Claude Code](https://claude.com/claude-code).
-2. Cài gói hệ thống cho Manim và ffmpeg:
+1. Cài [Homebrew](https://brew.sh) nếu máy chưa có, rồi cài Python 3.10, các gói hệ thống
+   cho Manim và ffmpeg:
 
    ```bash
    brew install python@3.10 cairo pango pkg-config ffmpeg
    ```
 
-3. Clone repo, tạo môi trường Python ở gốc repo:
+2. Cài [Claude Code](https://claude.com/claude-code) và đăng nhập theo hướng dẫn ở trang đó.
+3. Clone repo về máy và đi vào thư mục repo:
+
+   ```bash
+   git clone https://github.com/Rabbitputa/physics-virtual-lab.git
+   cd physics-virtual-lab
+   ```
+
+4. Tạo môi trường Python ở gốc repo:
 
    ```bash
    python3.10 -m venv .venv
    .venv/bin/pip install -r requirements.txt
    ```
 
-4. Không bắt buộc, để kiểm simulator tự động:
+5. Nếu dùng giọng đọc Gemini: lấy API key riêng của bạn ở Google AI Studio, rồi thêm vào
+   `~/.zshrc` (mở Terminal mới sau khi thêm):
+
+   ```bash
+   export GEMINI_API_KEY="key-của-bạn"
+   ```
+
+   Không ghi key vào file nào trong repo.
+
+6. Không bắt buộc, để kiểm simulator tự động:
 
    ```bash
    .venv/bin/pip install playwright
    .venv/bin/playwright install chromium
    ```
 
+## Mở Claude Code
+
+Luôn mở Claude Code ở **gốc repo** (thư mục `physics-virtual-lab`). Claude Code chỉ nhận
+bốn skill trong `.claude/skills/` khi mở đúng thư mục này.
+
+```bash
+cd physics-virtual-lab
+claude
+```
+
+Kiểm tra skill đã được nhận: gõ `/` trong Claude Code, danh sách lệnh phải có
+`video-khtn`, `short-video-khtn`, `simulator-khtn`, `youtube-khtn`.
+
 ## Bắt đầu một bài
 
-1. Chuẩn bị sách giáo khoa và sách giáo viên của bài, bản bạn có quyền dùng. Không commit
-   sách vào repo (`.gitignore` đã chặn file `.pdf` và thư mục `nguon/`).
-2. Mở Claude Code ở gốc repo và nói việc cần làm, ví dụ:
+1. Chuẩn bị sách giáo khoa và sách giáo viên của bài, bản bạn có quyền dùng, đặt vào thư
+   mục `nguon/` ở gốc repo (tự tạo). Không commit sách vào repo (`.gitignore` đã chặn file
+   `.pdf` và thư mục `nguon/`).
+2. Trong Claude Code, nói việc cần làm, ví dụ:
    - "Làm video bài 5 Khúc xạ ánh sáng, bản đầy đủ có công thức."
    - "Làm simulator cho video bài 5 vừa duyệt."
    - "Chuẩn bị bộ upload YouTube cho video bài 5."
+
+   Hoặc gọi thẳng skill: `/video-khtn làm video bài 5 Khúc xạ ánh sáng`.
 3. Claude Code tự chọn skill phù hợp. Đọc kỹ và trả lời ở các mốc dừng: đây là chỗ bạn
    quyết định nội dung đúng hay sai.
 
@@ -102,8 +131,8 @@ trong đó.
 ### Giọng đọc
 
 - **Tự thu:** xem `scripts/HUONG-DAN-thu-am.md`.
-- **Giọng Gemini:** cần API key riêng của bạn từ Google AI Studio, đặt vào biến môi
-  trường `GEMINI_API_KEY`. Không ghi key vào file trong repo.
+- **Giọng Gemini:** cần `GEMINI_API_KEY` (bước 5 của phần Cài đặt). Gọi API có tính
+  phí theo bảng giá của Google; skill hỏi trước khi gọi.
 
 ### Nhạc nền
 
