@@ -14,8 +14,8 @@ Code của mỗi short chép màu từ bảng này.
    xạ r, góc tới hạn giữ cùng giá trị với bộ video dài (mục *Màu đại lượng*), để học
    sinh xem short rồi xem video dài vẫn nhận ra. Các màu này ghi lại ở đây, không
    tra sang `anh-sang/bang-mau.md`.
-3. Màu dùng ở hai short trở lên ghi phạm vi `chung`. Màu chỉ một short dùng ghi tên
-   thư mục short đó.
+3. Màu dùng ở hai short trở lên ghi phạm vi `chung`. Màu chỉ một short dùng ghi nhãn
+   của short đó (ví dụ `short Bài 6`).
 4. Một tên hằng chỉ có một màu. Thêm màu mới: thêm dòng vào bảng trước, rồi mới
    dùng trong code.
 5. Màu nhấn chữ tối đa hai màu trong một short (skill `short-video-khtn` mục 5).
@@ -43,15 +43,15 @@ Code của mỗi short chép màu từ bảng này.
 | `MAU_SOI` | `#8A8F98`, `#B5A48B`, `#6F7C6A` | sỏi (ba sắc, chọn ngẫu nhiên) | chung |
 | `MAU_RONG` | `#2FBF71` | rong; lá sáng/tối pha từ màu này | chung |
 | `MAU_CAY` | `#1F7A4D` | cây, bờ cỏ | chung |
-| `MAU_GUONG_NUOC` | `#1E5A85` | vùng phản xạ toàn phần ở góc nhìn của cá | bai06-short-cua-so-snell |
-| `MAU_MAT_GUONG` | `#DDE6F0` | đoạn mặt nước phản xạ toàn phần ở mặt cắt | bai06-short-cua-so-snell |
+| `MAU_GUONG_NUOC` | `#1E5A85` | vùng phản xạ toàn phần ở góc nhìn của cá | short Bài 6 |
+| `MAU_MAT_GUONG` | `#DDE6F0` | đoạn mặt nước phản xạ toàn phần ở mặt cắt | short Bài 6 |
 
 ## Nhân vật
 
 | Hằng | Màu | Dùng cho | Phạm vi |
 |---|---|---|---|
-| `MAU_CA` | `#FF7AA2` | thân cá nhân vật (hồng san hô; không dùng cam vì trùng `MAU_GOC_I`) | bai06-short-cua-so-snell |
-| `MAU_BUNG_CA` | `#FFE3EC` | bụng cá | bai06-short-cua-so-snell |
+| `MAU_CA` | `#FF7AA2` | thân cá nhân vật (hồng san hô; không dùng cam vì trùng `MAU_GOC_I`) | short Bài 6 |
+| `MAU_BUNG_CA` | `#FFE3EC` | bụng cá | short Bài 6 |
 
 ## Chữ và nhận diện series
 

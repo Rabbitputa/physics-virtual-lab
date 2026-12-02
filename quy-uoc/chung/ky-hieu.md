@@ -43,7 +43,7 @@ một chương ghi ở file chương. Thêm dòng mới vào cuối bảng, gi�
 | 1,33 | "một phẩy ba ba" |
 | 1,5 | "một phẩy năm" |
 | 2,42 | "hai phẩy bốn hai" |
-| 300 000 km/s | "ba trăm nghìn ki-lô-mét trên giây" |
+| 3 × 10⁸ m/s | "ba nhân mười mũ tám mét trên giây" |
 | 45° | "bốn mươi lăm độ" |
 | 42,4° | "bốn mươi hai phẩy bốn độ" |
 | 1,331 | "một phẩy ba ba một" |
@@ -58,7 +58,7 @@ một chương ghi ở file chương. Thêm dòng mới vào cuối bảng, gi�
 - **Phần thập phân đọc từng chữ số một**, không gộp thành số có hai chữ số:
   `1,33` là "một phẩy ba ba", không phải "một phẩy ba mươi ba". Chốt ngày
   18/10/2025.
-- Đơn vị viết cách số một khoảng: `1,33` không đơn vị, `300 000 km/s` có.
+- Đơn vị viết cách số một khoảng: `1,33` không đơn vị, `3 × 10⁸ m/s` có.
 - Mọi chỗ format số dùng một hàm định dạng số chung của bài, không format rải rác.
 
 ## Viết trong HTML (simulator)

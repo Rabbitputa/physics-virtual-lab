@@ -26,6 +26,13 @@ trang hướng dẫn:
 Mở hai file này bằng trình duyệt. Một simulator hoàn chỉnh làm theo quy trình này ở
 [`vi-du/phan-xa-toan-phan-bai06.html`](vi-du/phan-xa-toan-phan-bai06.html).
 
+Xem trực tuyến (link chạy khi repo đã bật GitHub Pages: Settings → Pages, branch `main`,
+thư mục `/ (root)`):
+
+- Quy trình làm video: https://rabbitputa.github.io/physics-virtual-lab/huong-dan/quy-trinh-lam-video.html
+- Quy trình làm simulator: https://rabbitputa.github.io/physics-virtual-lab/huong-dan/quy-trinh-lam-simulator.html
+- Simulator mẫu: https://rabbitputa.github.io/physics-virtual-lab/vi-du/phan-xa-toan-phan-bai06.html
+
 ## Repo có gì
 
 ```

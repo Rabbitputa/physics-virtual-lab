@@ -195,7 +195,7 @@ def main():
     if trang_bai:
         d += ["▶ Trọn bài trên web (video + thí nghiệm ảo)", trang_bai, ""]
     if nhac:
-        d.append("Nhạc nền (YouTube Audio Library):")
+        d.append("Nhạc nền:")   # ten bai, tac gia, giay phep, link: lay tu file --nguon-nhac
         d += [f"• {t.split(' (')[0].replace(' - ', ' – ')}: {link}" for t, link in nhac]
         if any("CC BY" in t for t, _ in nhac):
             d.append(f"VIẾT: dòng ghi công CC BY theo đúng yêu cầu của tác giả (xem {a.nguon_nhac.name})")

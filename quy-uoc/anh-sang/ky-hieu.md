@@ -16,8 +16,8 @@ Thêm dòng mới vào cuối bảng, giữ nguyên số cột.
 | NN' | pháp tuyến | — | pháp tuyến | "pháp tuyến" | KHTN9-B5 | |
 | n | chiết suất | — | chiết suất n | "chiết suất n" | KHTN9-B5 | |
 | n21 | chiết suất tỉ đối | — | chiết suất tỉ đối n₂₁ | "chiết suất tỉ đối n hai một" | KHTN9-B5 | cần xác nhận |
-| c | tốc độ ánh sáng trong chân không | km/s | c | "tốc độ ánh sáng trong chân không" | KHTN9-B5 | |
-| v | tốc độ ánh sáng trong môi trường | km/s | v | "tốc độ ánh sáng trong môi trường" | KHTN9-B5 | |
+| c | tốc độ ánh sáng trong chân không | m/s | c | "tốc độ ánh sáng trong chân không" | KHTN9-B5 | c = 3 × 10⁸ m/s; không dùng km/s |
+| v | tốc độ ánh sáng trong môi trường | m/s | v | "tốc độ ánh sáng trong môi trường" | KHTN9-B5 | |
 | O | quang tâm | — | quang tâm O | "quang tâm O" | KHTN9-B8 | |
 | Δ | trục chính | — | trục chính | "trục chính" | KHTN9-B8 | cần xác nhận SGK có in ký hiệu Δ không |
 | F | tiêu điểm chính mà tia ló (hoặc đường kéo dài của tia ló) đi qua | — | tiêu điểm F | "tiêu điểm ép" | KHTN9-B8 | theo hình HĐ4 SGV: TKHT F ở phía tia ló (bên phải), TKPK F ở phía tia tới (bên trái); người dùng chốt lại 23/10/2026, không theo Hình 10.2 SGK; cần xác nhận cách đọc |
@@ -54,7 +54,7 @@ Thêm dòng mới vào cuối bảng, giữ nguyên số cột.
 | — | vật sáng bằng kính mờ hình chữ F | — | vật hình chữ F (trên sơ đồ gọi vật AB) | "vật hình chữ ép" | KHTN9-B9 | chữ F của vật trùng ký hiệu tiêu điểm F (B8); SGV B9 HĐ3 gọi tiêu điểm phía tia ló là F' (OF' là đường trung bình), ngược với quy ước B8 — cần người dùng quyết |
 | — | tia phản xạ | — | tia phản xạ | "tia phản xạ" | KHTN9-B5 | thuật ngữ; SGV HĐ2 CH (Hình 5.1 gọi IS₁); video B5 v2 không hiện S₁, S₂, S₃; độ sáng theo Fresnel như B6 |
 | — | mặt phẳng tới | — | mặt phẳng tới | "mặt phẳng tới" | KHTN9-B5 | thuật ngữ, ý 1 định luật khúc xạ |
-| v₁, v₂ | tốc độ ánh sáng ở môi trường 1, 2 | km/s | v₁, v₂ | "v một", "v hai" | KHTN9-B5 | theo SGV B5 III.1; môi trường 1 chứa tia tới, như n₁, n₂ của B6 |
+| v₁, v₂ | tốc độ ánh sáng ở môi trường 1, 2 | m/s | v₁, v₂ | "v một", "v hai" | KHTN9-B5 | theo SGV B5 III.1; môi trường 1 chứa tia tới, như n₁, n₂ của B6 |
 | — | khoảng cách giữa hai mặt sóng liền nhau | — | khoảng cách hai mặt sóng | "khoảng cách giữa hai mặt sóng" | KHTN9-B5 | không dùng λ (bài này không dạy bước sóng) — cần xác nhận |
 | — | đồng xu, ảnh đồng xu | — | đồng xu; ảnh đồng xu | "đồng xu", "ảnh của đồng xu" | KHTN9-B5 | vật; màu #E9C46A, ảnh viền nét đứt (chốt 19/10/2026) |
 
