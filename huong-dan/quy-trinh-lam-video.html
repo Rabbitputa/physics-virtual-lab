@@ -194,12 +194,12 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag stop">Dừng · chờ duyệt</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">Lập kế hoạch video cho chương Điện, chia theo bốn vai trò bên dưới.</div><div class="say">Chốt, ghi file</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Lập kế hoạch video cho chương Ánh sáng (Bài 5–10), mỗi bài chia theo bốn vai trò.</div><div class="say">Duyệt kế hoạch. Ghi vào <code>video/ke-hoach-anh-sang.md</code>.</div></div>
     <div class="cell"><h4>Nhận về</h4><p>File <code>video/ke-hoach-&lt;chương&gt;.md</code>: bảng các video của từng bài, chia theo bốn vai trò.</p></div>
-    <div class="cell"><h4>Bốn vai trò của một bài</h4><ul><li><b>Bài học</b>: thí nghiệm của sách, kết luận, công thức, một ví dụ tính</li><li><b>Vì sao</b>: cơ chế bên trong mà sách không vẽ được</li><li><b>Vận dụng</b>: một hiện tượng ngoài sách (chim đậu trên dây điện, lươn điện 600 V)</li><li><b>Thí nghiệm ảo</b>: simulator để học sinh tự đổi số</li></ul></div>
+    <div class="cell"><h4>Bốn vai trò của một bài</h4><ul><li><b>Bài học</b>: thí nghiệm của sách, kết luận, công thức, một ví dụ tính</li><li><b>Vì sao</b>: cơ chế bên trong mà sách không vẽ được</li><li><b>Vận dụng</b>: một hiện tượng ngoài sách (ảo ảnh trên đường nhựa, cầu vồng)</li><li><b>Thí nghiệm ảo</b>: simulator để học sinh tự đổi số</li></ul></div>
     <div class="cell"><h4>Kiểm</h4><ul><li>Mỗi video mở bằng một câu hỏi đời thường và kết bằng câu trả lời cho đúng câu đó</li><li>Video chỉ cho xem thí nghiệm một lần; thử nhiều giá trị là việc của simulator</li></ul></div>
   </div>
-  <p class="done"><b>Xong khi:</b> bảng video của chương đã ghi vào file. Ví dụ chương Điện, Điện từ: 12 video và 4 thí nghiệm ảo cho Bài 11–15.</p>
+  <p class="done"><b>Xong khi:</b> bảng video của chương đã ghi vào file. Ví dụ Bài 6: một video bài học (phản xạ toàn phần), hai video vận dụng (ảo ảnh, sợi quang) và một simulator.</p>
 </section>
 
 <section id="b1" class="step is-stop" data-slide>
@@ -209,7 +209,7 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag stop">Dừng · chờ duyệt</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">kịch bản cho 12 lươn điện</div><div class="say">Duyệt theo đề xuất</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">/video-khtn Bài 6 Phản xạ toàn phần, bản đầy đủ. Viết plan.</div><div class="say">Duyệt plan, chọn theo các đề xuất.</div></div>
     <div class="cell"><h4>Claude làm</h4><ul><li>Đọc sách giáo viên của bài, rút checklist các ý phải dạy</li><li>Viết danh sách cảnh, thời lượng từng cảnh</li><li>Soát sổ ký hiệu của chương, báo chỗ trùng</li></ul></div>
     <div class="cell"><h4>Nhận về</h4><p><code>video/baiNN-&lt;tên&gt;/plan.md</code>, kèm danh sách các điểm cần người làm chọn (nền tối hay nền sáng, một bài ra mấy video).</p></div>
     <div class="cell"><h4>Kiểm</h4><ul><li>Mỗi cảnh ghi rõ đại lượng nào thay đổi, từ giá trị nào đến giá trị nào. Cảnh không có thứ gì thay đổi là một tấm hình, không phải một cảnh</li><li>Mọi mục trong checklist đã có cảnh phủ</li><li>Số liệu lấy đúng theo sách</li></ul></div>
@@ -224,7 +224,7 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag auto">Tự chạy</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">làm tiếp bước 3</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Làm bước 3: module vật lý và kiểm bất biến.</div></div>
     <div class="cell"><h4>Claude làm</h4><ul><li>Viết một module chứa toàn bộ hằng số, công thức, toạ độ các vật của bài</li><li>Viết script kiểm: tia có chạm đúng điểm không, vật có vượt khung không, kết quả có khớp công thức không</li></ul></div>
     <div class="cell"><h4>Nhận về</h4><p>Kết quả chạy kiểm. Không đạt thì Claude không render hình.</p></div>
     <div class="cell"><h4>Kiểm</h4><p>Không cần duyệt. Bước này tồn tại để mọi cảnh lấy số từ cùng một nguồn; simulator của bài sau này cũng đối chiếu với module này.</p></div>
@@ -238,10 +238,10 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag stop">Dừng · chờ duyệt</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">làm bước 4 đi</div><div class="say">duyệt bố cục, làm tiếp bước 5</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Làm bước 4: khung tĩnh và contact sheet.</div><div class="say">Duyệt bố cục. Làm bước 5.</div></div>
     <div class="cell"><h4>Nhận về</h4><p>Một ảnh contact sheet: ba khung 1920×1080 cho mỗi cảnh (lúc đầu, lúc nhiều chữ nhất, lúc cuối), mọi cảnh xếp cạnh nhau.</p></div>
-    <div class="cell"><h4>Kiểm</h4><ul><li>Nhãn, công thức có đè lên hình hoặc đè lên nhau không</li><li>Chữ có tràn khung không</li><li>Hình có đúng vật lý không (tia gãy sai chỗ, tia không chạm nhau)</li><li>Hình có giống vật thật không (con chim, cuộn dây, con mắt)</li><li>Có thiếu nhãn góc, nhãn đoạn không</li></ul></div>
-    <div class="cell"><h4>Cách yêu cầu sửa</h4><div class="say">cảnh 4, công thức đè lên phần bảng bên dưới</div><div class="say">vẽ con chim to lên x2 hoặc x3</div></div>
+    <div class="cell"><h4>Kiểm</h4><ul><li>Nhãn, công thức có đè lên hình hoặc đè lên nhau không</li><li>Chữ có tràn khung không</li><li>Hình có đúng vật lý không (tia gãy sai chỗ, tia không chạm nhau)</li><li>Hình có giống vật thật không (bản bán trụ, đèn chiếu, đĩa chia độ)</li><li>Có thiếu nhãn góc, nhãn đoạn không</li></ul></div>
+    <div class="cell"><h4>Cách yêu cầu sửa</h4><div class="say">Cảnh 2: nhãn “tia phản xạ” đè lên tia. Dời nhãn ra ngoài, thêm đường chỉ dẫn.</div><div class="say">Cảnh 6: phóng to khối nước lên 1,5 lần.</div></div>
   </div>
   <figure class="narrow">
     <img src="quy-trinh-anh/khung-tinh.jpg" alt="Contact sheet của video Phản xạ toàn phần: 7 cảnh, mỗi cảnh 3 khung xếp thành một hàng" width="1599" height="2100" loading="lazy">
@@ -257,10 +257,10 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag auto">Tự chạy</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">render 480p rồi ghép lại</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Làm bước 5–6: animation 480p60, soát và ghép.</div></div>
     <div class="cell"><h4>Claude làm</h4><ul><li>Viết chuyển động cho từng cảnh, render 480p ở 60 hình/giây</li><li>Soát lại theo checklist, soát chéo giữa các cảnh</li><li>Ghép các cảnh thành một video</li></ul></div>
     <div class="cell"><h4>Nhận về</h4><p>Video nháp chưa có tiếng trong <code>output/</code> và <code>NOTES.md</code>: thời lượng thực tế so với plan, mục checklist nào chưa đạt.</p></div>
-    <div class="cell"><h4>Kiểm</h4><ul><li>Chuyển động có giật, có nháy hình không</li><li>Chuyển cảnh có gượng không</li><li>Ghi lỗi kèm mốc giây: "đoạn 01:52, màn hình bị nháy 1 cái"</li></ul></div>
+    <div class="cell"><h4>Kiểm</h4><ul><li>Chuyển động có giật, có nháy hình không</li><li>Chuyển cảnh có gượng không</li><li>Ghi lỗi kèm mốc giây, ví dụ: "1:52: màn hình nháy một khung khi chuyển cảnh"</li></ul></div>
   </div>
 </section>
 
@@ -271,7 +271,7 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag stop">Dừng · chờ duyệt</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">viết lời đọc đi</div><div class="say">Duyệt, đọc Gemini</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Viết lời đọc cho video.</div><div class="say">Duyệt lời đọc. Đọc bằng Gemini.</div></div>
     <div class="cell"><h4>Nhận về</h4><p><code>thu-am/&lt;tên video&gt;/loi-doc.md</code>: bảng từng đoạn, mỗi đoạn ghi trên hình đang có gì và máy sẽ đọc câu gì.</p></div>
     <div class="cell"><h4>Kiểm</h4><ul><li>Giọng giảng cho học sinh lớp 9: có câu hỏi, không đọc như định nghĩa</li><li>Có câu chuyển giữa các cảnh</li><li>Số và ký hiệu viết bằng chữ để máy đọc đúng: "một phẩy ba ba", "sin i chia sin r"</li><li>Không đoạn nào bị báo dài quá</li></ul></div>
     <div class="cell"><h4>Vì sao dừng ở đây</h4><p>Bước sau gọi dịch vụ đọc của Gemini, có tính tiền và có giới hạn 100 lượt gọi mỗi ngày. Một video 3 phút tốn khoảng 1.100 đồng.</p></div>
@@ -286,7 +286,7 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag auto">Tự chạy</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">đọc bằng Gemini giọng tutor-5</div><div class="say">ok, ghép xong gửi mình nghe</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Đọc bằng Gemini, giọng &lt;tên giọng&gt;.</div><div class="say">Ghép tiếng và nhạc, gửi bản 480p để nghe.</div></div>
     <div class="cell"><h4>Claude làm</h4><ul><li>Cho Gemini đọc, mỗi cảnh một lượt, rồi cắt thành từng đoạn</li><li>Kéo dài hoặc rút ngắn từng nhịp hình cho bằng đúng độ dài tiếng</li><li>Render lại 480p, ghép tiếng và ba bài nhạc nền</li></ul></div>
     <div class="cell"><h4>Nhận về</h4><p>Bản 480p có giọng đọc và nhạc, để nghe thử.</p></div>
     <div class="cell"><h4>Cần chuẩn bị một lần</h4><p>Khoá <code>GEMINI_API_KEY</code> do người làm tự thêm vào máy. Claude không nhập khoá thay.</p></div>
@@ -302,7 +302,7 @@ footer{color:var(--muted);font-size:.88em}
   </div>
   <div class="cells">
     <div class="cell"><h4>Người làm</h4><ul><li>Xem và nghe hết bản 480p</li><li>Chụp khung hình bị lỗi, hoặc ghi mốc giây</li><li>Gửi ảnh kèm một câu nói rõ muốn sửa gì</li></ul></div>
-    <div class="cell"><h4>Gõ</h4><div class="say">0:28 chưa hết câu đã chuyển cảnh rồi</div><div class="say">trước và sau 00:10 là 2 giọng khác nhau</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">0:28: chưa đọc hết câu đã chuyển cảnh.</div><div class="say">0:10: giọng trước và sau khác nhau. Đọc lại đoạn sau.</div></div>
     <div class="cell"><h4>Claude làm</h4><ul><li>Chỉ dựng lại đúng khung bị sửa, gửi ảnh trước và sau đặt cạnh nhau</li><li>Lặp tới khi người làm nói hết lỗi</li><li>Khi đó mới render lại 480p và ghép lại tiếng</li></ul></div>
     <div class="cell"><h4>Nghe để bắt lỗi gì</h4><ul><li>Hai chất giọng khác nhau trong một video</li><li>Máy đọc sai dấu, sai số, nghe ra từ khác</li><li>Câu chưa hết đã chuyển cảnh; khoảng lặng quá dài</li></ul></div>
   </div>
@@ -316,7 +316,7 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag stop">Hỏi trước khi làm</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">Ổn, chốt 1080p</div><div class="say">1080p + watermark</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">Duyệt bản 480p. Render 1080p và gắn watermark.</div></div>
     <div class="cell"><h4>Ba điều kiện</h4><ul><li>Mọi khung đã được người làm kiểm</li><li>Video đã có giọng đọc</li><li>Người làm nói đồng ý render 1080p</li></ul></div>
     <div class="cell"><h4>Nhận về</h4><ul><li><code>output/&lt;tên&gt;-1080p.mp4</code>: bản cuối</li><li><code>output/watermark/&lt;tên&gt;-1080p.mp4</code>: bản có dòng watermark mang tên của bạn, là bản đăng YouTube</li></ul></div>
     <div class="cell"><h4>Claude làm thêm</h4><ul><li>Liệt kê rồi xoá các bản nháp 480p của video này</li><li>Ghi lại giọng, tốc độ đọc, thứ tự các bài nhạc vào <code>NOTES-soat.md</code> để bước 9 dùng</li></ul></div>
@@ -335,7 +335,7 @@ footer{color:var(--muted);font-size:.88em}
     <span class="tag auto">Tự chạy</span>
   </div>
   <div class="cells">
-    <div class="cell"><h4>Gõ</h4><div class="say">làm bộ upload youtube</div></div>
+    <div class="cell"><h4>Gõ</h4><div class="say">/youtube-khtn chuẩn bị bộ upload cho video Phản xạ toàn phần.</div></div>
     <div class="cell"><h4>Nhận về</h4><ul><li><code>youtube-&lt;tên&gt;.md</code>: trang hướng dẫn upload</li><li><code>&lt;tên&gt;.vi.srt</code>: phụ đề khớp giọng đọc</li><li><code>&lt;tên&gt;-thumbnail-chu.png</code>: ảnh thumbnail có chữ</li></ul></div>
     <div class="cell"><h4>Trong trang hướng dẫn có</h4><ul><li>Tiêu đề (không quá 100 ký tự) và một phương án khác</li><li>Mô tả: câu hỏi của video, mục lục theo giây, link simulator, ghi công nhạc nền, hashtag</li><li>10–15 thẻ</li><li>Bảng các mục phải chọn trong YouTube Studio</li></ul></div>
     <div class="cell"><h4>Kiểm</h4><ul><li>Thumbnail: chữ ít, lớn, không đè lên vật chính; khác kiểu với video đứng cạnh trong danh sách phát</li><li>Simulator của bài đã lên web chưa, vì mô tả có link tới nó</li></ul></div>
@@ -378,24 +378,24 @@ footer{color:var(--muted);font-size:.88em}
     <img src="quy-trinh-simulator-anh/bai06-1366-vi-du-chum-lo.jpg" alt="Simulator Bài 6 ở nút Chùm ló đi đâu?: i = 60°, không có tia khúc xạ, tia phản xạ 100 %" width="1366" height="768" loading="lazy">
     <figcaption>Simulator "Phản xạ toàn phần" (Bài 6) ở cỡ màn 1366×768, sau khi bấm nút "Chùm ló đi đâu?": học sinh kéo góc tới, đổi chất và chiều truyền, xem tia khúc xạ tắt ở góc tới hạn. Câu hỏi ở đầu trang là câu hỏi của video. Quy trình chi tiết ở <a href="quy-trinh-lam-simulator.html">trang quy trình làm simulator</a>.</figcaption>
   </figure>
-  <p>Gõ: <code>/simulator-khtn</code> kèm tên bài.</p>
+  <p>Gõ: <code>/simulator-khtn Bài 6 Phản xạ toàn phần</code>.</p>
 </section>
 
 <section id="loi" data-slide>
   <span class="eyebrow">Rút từ các lần sửa thực tế</span>
   <h2>Lỗi hay gặp và nên bắt ở bước nào</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Lỗi</th><th>Câu yêu cầu sửa đã dùng</th><th>Bắt ở bước</th></tr></thead>
+    <thead><tr><th>Lỗi</th><th>Câu yêu cầu sửa mẫu</th><th>Bắt ở bước</th></tr></thead>
     <tbody>
-      <tr><td>Mũi tên chỉ hướng trên tia sáng bị lệch</td><td class="q">các mũi tên trên tia sáng đôi khi bị lệch</td><td class="num-col">3</td></tr>
-      <tr><td>Hình sai vật lý</td><td class="q">đang vẽ tia sáng bị gãy khúc trong thấu kính là sai</td><td class="num-col">3</td></tr>
-      <tr><td>Chữ, nhãn đè lên hình</td><td class="q">chữ Đ1 và Đ2 che mất vùng sáng của đèn</td><td class="num-col">3</td></tr>
-      <tr><td>Hình chưa giống vật thật</td><td class="q">tìm ảnh cò rồi vẽ lại theo chứ như này xấu lắm</td><td class="num-col">3</td></tr>
-      <tr><td>Thiếu nhãn góc, nhãn đoạn</td><td class="q">thêm góc i và r vào các khung hình</td><td class="num-col">3</td></tr>
-      <tr><td>Khung hình nháy hoặc lặp</td><td class="q">đoạn 01:52, màn hình bị nháy 1 cái</td><td class="num-col">4</td></tr>
-      <tr><td>Thiếu câu chuyển cảnh trong lời đọc</td><td class="q">thiếu câu chuyển đoạn giữa cảnh 1 và 2?</td><td class="num-col">5</td></tr>
-      <tr><td>Lời đọc lệch hình, giọng không đều</td><td class="q">0:28 chưa hết câu đã chuyển cảnh rồi</td><td class="num-col">7</td></tr>
-      <tr><td>Thumbnail không gây chú ý</td><td class="q">thumbnail chỉ có hình ảnh thì hơi khó gây ấn tượng</td><td class="num-col">9</td></tr>
+      <tr><td>Mũi tên chỉ hướng trên tia sáng bị lệch</td><td class="q">Mũi tên lệch khỏi tia sáng. Đặt lại vào giữa thân tia.</td><td class="num-col">3</td></tr>
+      <tr><td>Hình sai vật lý</td><td class="q">Tia đi theo bán kính của bản bán trụ nên không gãy ở mặt cong. Vẽ lại tia thẳng.</td><td class="num-col">3</td></tr>
+      <tr><td>Chữ, nhãn đè lên hình</td><td class="q">Nhãn “tia khúc xạ” che mất tia. Dời nhãn ra ngoài.</td><td class="num-col">3</td></tr>
+      <tr><td>Hình chưa giống vật thật</td><td class="q">Đèn chiếu chưa giống dụng cụ thật. Vẽ lại theo ảnh bộ thí nghiệm.</td><td class="num-col">3</td></tr>
+      <tr><td>Thiếu nhãn góc, nhãn đoạn</td><td class="q">Thêm cung và nhãn góc i, r vào các khung của cảnh 3.</td><td class="num-col">3</td></tr>
+      <tr><td>Khung hình nháy hoặc lặp</td><td class="q">1:52: màn hình nháy một khung khi chuyển cảnh.</td><td class="num-col">4</td></tr>
+      <tr><td>Thiếu câu chuyển cảnh trong lời đọc</td><td class="q">Thiếu câu chuyển giữa cảnh 1 và cảnh 2.</td><td class="num-col">5</td></tr>
+      <tr><td>Lời đọc lệch hình, giọng không đều</td><td class="q">0:28: chưa đọc hết câu đã chuyển cảnh.</td><td class="num-col">7</td></tr>
+      <tr><td>Thumbnail không gây chú ý</td><td class="q">Thumbnail chỉ có hình. Thêm tên hiện tượng và câu hỏi.</td><td class="num-col">9</td></tr>
     </tbody>
   </table></div>
   <p>Năm trong chín loại lỗi nhìn thấy được ngay trên khung tĩnh. Đó là lý do bước 3 là mốc phải xem kỹ nhất.</p>
