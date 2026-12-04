@@ -7,3 +7,5 @@ pydub==0.25.1
 requests==2.34.2
 # Chỉ cần khi đọc lời bằng giọng Gemini (scripts/doc_loi_gemini.py)
 google-genai==2.32.0
+# Chỉ cần khi tạo phiếu học tập Word (skill phieu-hoc-tap-khtn)
+python-docx==1.2.0
